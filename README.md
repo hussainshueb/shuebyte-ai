@@ -1,171 +1,135 @@
-# 🤖 Shuebyte AI (v3): Messenger er Gen Z Adda Bot
+# 🤖 Shuebyte AI
 
-> **v3 e notun:**
-> - Naam ekhon **Shuebyte AI**. Persona: intelligent, funny, Bengali Gen Z style.
-> - **Gender thik moto bujhe:** naam dekhe (Bangladeshi naam list), Facebook, ar nije set kora. Bhul hole `/gender male` ba `/gender female`. Shueb parbe `/setgender @keu female`.
->   Gender jana na thakle bot "bhai/apu" type kichu bolbe na, naam diye dakbe.
-> - **Inbox (DM) e kotha:** bot er Facebook friend ra personal message dile bot uttor dibe (mention lage na). Friend na hole 24 ghontay ekbar bole dey, tarpor chup.
->   Shueb: `/dm on/off`, `/allowdm @keu` (friend na holeo allow), `/blockdm @keu`, `/resetdm @keu`. Minute e 6 ta reply limit (account safe).
-> - Bug fix: "Hussain" naam er jekono manush ke Shueb bhabto (ekhon shudhu OWNER_IDS), Windows e purono `bot.lock` er jonno bot start hoto na,
->   `/ai` command e ager ekta message context theke hariye jeto, typing indicator fail hole error, hosting e stop korle data save hoto na.
+**A Gemini-powered, Bengali Gen Z style chat bot for Facebook Messenger groups and inbox.**
 
-> **v2 e notun:** Teach system, Rank/XP + level title, Coin economy (daily, bet, slot, give, leaderboard), Quiz e coin + AI quiz + 24 ta notun Bangladesh quiz,
-> Auto react, Anti gali, Anti spam, AFK, Group change e bot er comment, Custom welcome/leave, Tagall, Bot ban, Settings on/off,
-> AI chhobi (/imagine), Weather, Translate, Chat summary, ar bot ekhon group er ager kotha-o bujhe uttor dey.
-> Shob data `data/db.json` e thake, restart dileo hariye jay na.
+Shuebyte AI joins your Messenger group chats and talks like a witty Bangladeshi Gen Z friend. It is friendly to people who are friendly, fires back with playful comebacks when insulted, and replies in the same language the user writes in: বাংলা (Bangla script), English, Banglish (romanised Bangla) or a mix. On top of AI chat it has a rank and coin economy, games, AI image generation, personality modes and group-management tools.
 
-Messenger group ar inbox er jonno moja AI bot: **Shuebyte AI**. Smart, funny, Gen Z vibe. Bhalo kotha bolle chill, gali dile savage comeback. AI (Google Gemini, free) diye Banglish e kotha bole.
+Built with Node.js, [ws3-fca](https://www.npmjs.com/package/ws3-fca) (unofficial Messenger API) and Google Gemini (free tier).
 
-Bot er limit: gali shudhu "gadha, bandor, beyadob" type, flirt e kono sexual kotha na, ar keu "thamen" bolle flirt bondho kore. Eigula `lib/ai.js` e lekha ache.
-
-> ⚠️ **Age porun:** Eta Meta er official bot na. Ekta normal Facebook account ke automate kore, tai **bot er account ta ban hote pare**.
-> **Kokhono nijer main account use korben na.** Bot er jonno alada account banan.
+> ⚠️ **Disclaimer:** This is **not** an official Meta bot. It automates a normal Facebook account through an unofficial API, so **that account can get restricted or banned**. Never use your main account; create a separate account for the bot. Use at your own risk and respect Facebook's terms and other people's privacy.
 
 ---
 
-## Commands
+## ✨ Features
 
-| Command | Ki kore |
+- **AI chat (Gemini):** mention the bot, reply to its message, or use `/ai <text>`. Understands recent group context.
+- **Multilingual:** auto-detects Bangla script, English and Banglish, with per-user and per-group overrides (`/language`).
+- **Personality modes:** normal, savage, flirty, genz, teacher, innocent, romantic, bengali, omarg (`/mode`).
+- **Gender-aware replies:** guesses from Bangladeshi names and Facebook data; users can correct it with `/gender`.
+- **Inbox (DM) support:** anyone can message the bot privately once the owner approves them (saves API tokens).
+- **Rank, XP and coins:** levels, daily rewards, leaderboard, betting/slots and a title shop.
+- **AI images and media:** `/imagine`, `/avatar`, `/comic`, `/poster`, `/logo`, `/meme`, `/sticker`, image captioning and roasting.
+- **Fun:** jokes, roasts, truth or dare, quizzes (incl. AI quizzes), love test, pickup lines and many funny generators.
+- **Group tools:** welcome/leave messages, anti-spam, anti-abuse filter, AFK, tag all, bot ban, admin-only mode.
+- **Family-safe mode:** family groups automatically block roasts, flirting and gambling.
+- **Owner controls:** only the owner can approve new groups, approve DMs, set levels/coins or restart the bot.
+
+---
+
+## 📋 Commands
+
+Type `/help` in a chat to see every command grouped by category, `/help all` for the full list, or `/search <word>` to find a command.
+
+| Category | Examples |
 |---|---|
-| `@Shuebyte AI <kotha>` ba bot er message e reply | AI er shathe adda |
-| `/ai <kotha>` | AI ke sorasori proshno |
-| `/joke` · `/joke ai` | Joke (list theke / AI notun banabe) |
-| `/roast @keu` | Halka moja roast (AI) |
-| `/love @a @b` (ba `/ship`) | Love test % |
-| `/pair` | Group theke random juti |
-| `/slap @keu` · `/hug @keu` | Thappor / jhappi GIF soho |
-| `/truth` · `/dare` · `/tod` | Truth or dare (`/tod` random kauke dhore) |
-| `/dice` · `/quiz` | Lokkha, quiz (a/b/c/d diye uttor) |
-| `/meme` · `/cat` · `/dog` | Meme ar chhobi |
-| `/quote` · `/quote ai` | Moja quote (list theke / AI notun banabe) |
-| `/anime <naam>` | Anime info: score, episode, genre, story, poster (naam na dile random top anime) |
-| `/movie [genre/mood]` (ba `/film`) | 3 ta movie recommendation (AI), jemon `/movie horror` |
-| `/compliment @keu` | Compliment 💐 |
-| `/bday @keu` (ba `/hbd`) | Birthday wish 🎂 (AI) |
-| `/pickup [@keu]` | Cheesy pickup line 😏 |
-| `/song <naam>` (ba `/gaan`) | YouTube link |
-| `/kick @keu` | Group theke ber kore (shudhu group admin/owner, bot keo admin hote hobe) |
-| `/restart` | Bot restart (shudhu owner) |
-| `/creator` | Ke bot ke baniyeche (Shueb er porichoy) |
-| `/del` (bot er message e reply diye) | bot er oi message unsend kore |
-| `/uptime` · `/id` · `/help` | Info |
+| 💬 AI Conversation | `/ai`, `/shakespeare`, `/genz`, `/rap @user`, `/story`, `/summary` |
+| 🎭 AI Personalities | `/mode list`, `/mode savage`, `/mode reset` |
+| 🎨 AI Image & Media | `/imagine`, `/avatar`, `/comic`, `/poster`, `/logo`, `/meme`, `/sticker`, `/enhance`, `/caption` |
+| 🤪 Funny Generators | `/excuse`, `/rizz`, `/fortune`, `/fakechat`, `/breaking`, `/drama`, `/resume` |
+| 🎉 Fun | `/joke`, `/roast @user`, `/love @a @b`, `/pair`, `/truth`, `/dare`, `/quiz`, `/dice` |
+| 🏆 Rank & Coin | `/rank`, `/top`, `/daily`, `/bal`, `/give @user 50`, `/bet 50`, `/slot 50` |
+| 🛠️ Tools | `/weather <city>`, `/tr <text>`, `/anime <name>`, `/movie <genre>`, `/song <name>` |
+| 👥 Group | `/tagall`, `/setwelcome`, `/setleave`, `/afk`, `/settings`, `/set <feature> on/off` |
+| 👮 Admin & Owner | `/approve`, `/stop`, `/start`, `/ban @user`, `/kick @user`, `/dm on/off`, `/allowdm`, `/restart` |
 
-### 🆕 v2 commands
-| Command | Ki kore |
+Many commands also work by **replying** to a message instead of mentioning someone.
+
+---
+
+## 🚀 Setup
+
+### Requirements
+- Node.js **22 or newer**
+- A separate Facebook account for the bot
+- A free Google Gemini API key
+
+### 1. Install
+```bash
+git clone https://github.com/hussainshueb/shuebyte-ai.git
+cd shuebyte-ai
+npm install
+```
+
+### 2. Configure
+Copy the example settings file and fill it in:
+```bash
+cp .env.example .env
+```
+- `GEMINI_API_KEY`: get a free key at https://aistudio.google.com/apikey
+- `OWNER_IDS`: your own Facebook user ID (run the bot once and type `/id` in a chat to find it)
+- Optional: `ALLOWED_THREADS`, `FAMILY_THREADS`, image provider keys and rate limits (see comments in `.env.example`)
+
+### 3. Log in the bot account (`appstate.json`)
+1. Open a **separate Chrome profile** and log in to the bot's Facebook account.
+2. Install the **Cookie-Editor** extension, open facebook.com and export cookies as **JSON**.
+3. Save the exported text as `appstate.json` in the project folder.
+4. Close the tab but **do not log out**, otherwise the cookies stop working.
+
+> 🔒 `appstate.json` is the full key to the bot account. Never share it or commit it. It is already listed in `.gitignore`.
+
+### 4. Run
+```bash
+npm start
+```
+When you see `✅ Shuebyte AI chalu!` the bot is online. Add the bot account to a group and, as the owner, type `/approve` there. The bot stays silent in groups that have not been approved.
+
+The launcher restarts the bot automatically after a crash or `/restart`, and stops two copies from running at once.
+
+---
+
+## 📁 Project structure
+
+```
+bot.js          Login, message/event handling, core commands
+launcher.js     Keeps the bot running and restarts it on crash
+commands/       Command modules (fun, rank, shop, images, tools, admin...)
+lib/            AI, language detection, gender, storage, image helpers, bot voice lines
+assets/         Images used by the bot
+bin/            yt-dlp binary used by the video download command
+tests/          Smoke tests (use fake IDs, send nothing to Messenger)
+```
+
+Runtime data (users, groups, coins) is stored in `data/db.json`, which is created automatically and is not part of the repository.
+
+## 🎨 Customising
+- **Bot name and prefix:** `BOT_NAME` and `PREFIX` in `.env`
+- **Personality and rules:** `SYSTEM_PROMPT` in `lib/ai.js`
+- **Jokes, truth/dare, quizzes, welcome text:** `lib/data.js`
+- **Abuse word list and auto-react keywords:** `lib/guard.js`
+- **Event and welcome lines:** `lib/voice.js`
+
+## 🧪 Tests
+```bash
+node --env-file=.env tests/smoke.js
+```
+Results are written to `tmp/smoke-result.txt`. The test calls Gemini/Pollinations for real but sends nothing to Messenger and does not touch the database.
+
+## 🛠️ Troubleshooting
+
+| Problem | Fix |
 |---|---|
-| `/help` · `/help <category>` · `/help all` | Category wise command list |
-| `/teach kire bot = ki re gadha \| bol beta` | bot ke reply shekha (ekadhik reply `\|` diye). Keu "kire bot" likhlei bot uttor dibe |
-| `/teachlist` · `/unteach <kotha>` | Shekhano list / muche fela |
-| `/rank [@keu]` · `/top` · `/top coin` | Level, XP, title / leaderboard |
-| `/daily` · `/bal` · `/give @keu 50` | Daily coin + streak, balance, coin dao |
-| `/bet 50` · `/slot 50` | Coin diye khela (`all` = shob) |
-| `/quiz ai <topic>` | AI notun quiz banabe. Thik uttor = +30 coin |
-| `/imagine <lekha>` | AI chhobi (free, pollinations.ai) |
-| `/weather <shohor>` · `/tr [en] <lekha>` · `/summary` | Abohawa, onubad, adda er summary |
-| `/afk [karon]` | AFK; keu mention dile bot janabe |
-| `/settings` · `/set <feature> on/off` | Feature chalu/bondho (admin) |
-| `/tagall [msg]` · `/setwelcome` · `/setleave` | Shobaike tag, nijer welcome/bidaay lekha (`{name}` = manush) |
-| `/ban @keu` · `/unban @keu` · `/warns [@keu]` | bot oi manush ke ignore korbe, warning dekha |
-| `/groupinfo` · `prefix` likhle | Group info, prefix |
-
-**Automatic:** keyword e emoji react (haha 😆, biryani 🍗, Shueb 👑...), spam korle 1 minute ignore, `/set antigali on` korle nongra gali te warning,
-group naam/nickname/admin/emoji bodlale ba call shuru hole bot comment kore, kotha bolle XP ar level up announce.
-
-Keu group e join korle welcome, leave korle bidaay message automatic.
-`/slap`, `/roast`, `/kick` mention chara-o kaj kore: kono message e **reply** diye command likhun.
+| `Login hoy nai` / `invalid appstate` | Cookies expired. Export a fresh `appstate.json` (step 3). |
+| AI says it is out of breath / rate limited | Free Gemini limit reached. Wait a minute and try again. |
+| AI not replying | Check `GEMINI_API_KEY`, or try another `GEMINI_MODEL`. |
+| `/kick` does not work | Make the bot account a group admin. |
+| Account checkpoint / lock | Log in on Facebook and verify. Reduce how much the bot is used. |
+| Bot replies twice | Two copies are running (e.g. PC and hosting). Stop one. |
 
 ---
 
-## Setup (Windows, ~15 minute)
+## 👤 Author
 
-### 1. Node.js install
-https://nodejs.org theke **LTS** version (22 ba notun) namiye install korun.
+Made by **Hussain Muhammad Shueb** (Shueb), Computer Science student at University College Birmingham.
 
-### 2. Setup chalan
-**`setup.bat`** e double-click korun. Eta dependencies install korbe. Pashei purono `adda-bot` folder thakle
-oikhan theke `.env` ar `appstate.json` nije-i copy kore nibe, tai step 3-4 abar korte hobe na.
-
-### 3. Gemini API key (free)
-1. https://aistudio.google.com/apikey e Google account diye dhukun.
-2. **Create API key** chapun, key ta copy korun.
-3. `.env` file ta Notepad e khulun, `GEMINI_API_KEY=` er pore paste korun.
-
-### 4. Bot er Facebook account er cookie (`appstate.json`)
-1. Chrome e notun ekta **profile** khulun (upore dane profile icon → Add). Main profile e korben na.
-2. Oi profile e **bot er Facebook account** e login korun.
-3. Chrome Web Store theke **Cookie-Editor** extension install korun.
-4. facebook.com khola obosthay extension e click → **Export** → **JSON**.
-5. Ei folder e `appstate.json` naame ekta file banan, copy kora lekha ta paste kore save korun.
-6. Tarpor oi Chrome profile theke **logout korben na**, shudhu tab bondho korun. Logout korle cookie batil hoye jay.
-
-> 🔒 `appstate.json` = bot account er puro chabi. Kauke deben na, kothao upload korben na.
-
-### 5. Chalan
-Purono bot er window khola thakle **age oita bondho korun** (duita ekshathe chalale double reply jabe; v2 nije-i check kore).
-**`start.bat`** e double-click. "✅ Shuebyte AI chalu!" dekhle bot ready.
-Bot account ke friends group e add korun, tarpor group e `/help` likhun.
-
-### 6. Owner ar group set korun (recommended)
-1. Group e `/id` likhun: apnar ID ar group ID dekhabe.
-2. `.env` e:
-   - `OWNER_IDS=` er pore apnar ID (tahole `/restart` apni chalate parben)
-   - `ALLOWED_THREADS=` er pore group ID (tahole bot shudhu oi group e kotha bolbe)
-3. Bot window bondho kore abar `start.bat` chalan.
-
----
-
-## Customize
-- **Bot er naam:** `.env` e `BOT_NAME=`
-- **Jokes, truth, dare, welcome message, quiz:** `lib/data.js` e nijer moto add/edit korun.
-- **Gali list, auto react keyword:** `lib/guard.js`
-- **Group change er comment:** `bot.js` e `EVENT_LINES`
-- **Shuebyte AI er personality:** `lib/ai.js` e `SYSTEM_PROMPT`. Notun slang ba dialogue ekhane add korle aro real lagbe.
-
-## Problem hole
-| Somossa | Shomadhan |
-|---|---|
-| `Login hoy nai` | Cookie purono. Step 4 abar kore notun `appstate.json` din. |
-| AI bole "hapiye gechhe" | Free limit shesh, 1 minute por try korun. |
-| AI kaj korche na | `.env` e key thik ache kina dekhun. Na hole `GEMINI_MODEL` bodle `gemini-3.6-flash` din. |
-| `/kick` kaj kore na | Bot account ke group admin banan. |
-| Account checkpoint/lock | Facebook e login kore verify korun. Bar bar hole bot kom chalan. |
-
-Bot ke 24 ghonta chalate chaile PC on rakhte hobe. Pore free server e tola jabe.
-
----
-
-## v4: AI Image, Conversation, Personality, Funny Generators
-
-Shob command `/help` e category hishebe ache: `/help images`, `/help chat`, `/help modes`, `/help funny`. Kono command khujte `/search <shobdo>` (jemon `/search meme`).
-
-### 🎨 AI Image & Media
-| Command | Ki kore | Kibhabe |
-|---|---|---|
-| `/imagine <lekha>` | AI chhobi | Pollinations (Bangla/Banglish lekha age English e anubad hoy) |
-| `/avatar <lekha>` | AI avatar | Pollinations |
-| `/comic <topic>` | 4 panel comic + golpo | Gemini script + Pollinations chhobi |
-| `/poster <topic>` | movie poster | Gemini title + Pollinations art + canvas lekha |
-| `/logo <naam> [\| slogan]` | logo | Pollinations icon + canvas naam |
-| `/meme [topic \| chat]` | random meme / AI meme | meme-api.com, memegen.link + Gemini |
-| `/wanted @keu` | WANTED poster | user er pathano chhobi, na thakle group e dekha profile pic |
-| `/sticker [lekha]` | transparent PNG sticker | canvas (chhobi te reply dile chhobi soho) |
-| `/enhance` | sharp + color + 2x | canvas (AI redraw na) |
-| `/describe` `/caption` `/roastpic` | chhobi bujhe uttor | Gemini vision (free tier e ache) |
-
-Chhobir command: chhobi pathiye tar upor reply diye command likho, ba chhobi pathanor 3 minute er moddhe likho. Shudhu Messenger er CDN er chhobi nay, max `IMAGE_MAX_MB`.
-
-**Limit:** Gemini free tier e chhobi banano nai, tai Pollinations. Key chara ek shathe 1 ta, 45 second por por; shob request ekta line e jay. `POLLINATIONS_KEY` dile beshi limit. Kono provider unlimited free na.
-
-### 💬 AI Conversation
-`/shakespeare`, `/genz` (lekha ba message e reply), `/rap @keu`, `/scene [topic]`, `/joke ai` (group er adda dhore), `/breaking` (`/news`), `/story` (topic na dile adda theke), `/meme chat`.
-- Auto fun: group e 3 minute e 2+ jon mile hashle, serious kotha na cholle, `AUTOFUN_COOLDOWN_MIN` por por majhe majhe bot nije ekta comment kore. Bondho: `/set autofun off`.
-- Context: AI reply te group er recent `CONTEXT_MESSAGES` ta message (shudhu memory te, restart e muche jay). Bondho: `/set context off`. Ek group er kotha onno group e jay na.
-
-### 🎭 AI Personalities
-`/mode list`, `/mode <naam>`, `/mode status`, `/mode reset`. Mode: savage, flirty, villain, genz, toxicex, philosopher, comedian, teacher, gangster, innocent, romantic, bengali. Protita group er alada, database e save thake. Admin ba Shueb bodlate pare. Family group e savage, flirty, toxicex, romantic, gangster bondho. Shob mode e proshner kajer uttor ar security rule thake.
-
-### 🤪 Funny Generators
-`/excuse` `/lie` `/pickup` `/rizz` `/fortune` `/prediction` `/fakechat` `/breaking` `/headline` `/story` `/drama` `/apology` `/proposal @keu` `/divorce @keu` `/complaint @keu` `/job` `/salary` `/resume` `/bio` `/roastquote`. Group er mode ar user er bhasha (বাংলা/English/Banglish) mene. Fake news/chat/prediction e "(100% fictional • just for fun)" lekha thake.
-
-### Test
-`node --env-file=.env tests/smoke.js` -> `tmp/smoke-result.txt`. Ashol Gemini/Pollinations call kore, Messenger e kichu pathay na, database e lekhe na.
+- Website: https://shuebdev.netlify.app
+- GitHub: [@hussainshueb](https://github.com/hussainshueb)
