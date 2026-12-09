@@ -1,0 +1,17 @@
+{
+  "name": "shuebyte-ai",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Shuebyte AI: Messenger group ar inbox er Gen Z adda bot (Gemini AI)",
+  "main": "launcher.js",
+  "scripts": {
+    "start": "node --env-file=.env launcher.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "ws3-fca": "3.5.2"
+  }
+}
