@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+.npm/
+
+# Secrets - NEVER commit
+.env
+appstate.json
+fbstate.json
+cookies.json
+*.pem
+
+# Bot runtime data (users, groups, coins)
+data/
+tmp/
+bot.lock
+*.log
+
+# Old backups and archives
+backup-*/
+*.zip
